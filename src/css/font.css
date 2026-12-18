@@ -1,110 +1,171 @@
 @font-face {
+    font-family: 'CleanDCNanumGothic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'CleanDCNanumGothic';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'CleanDCNanumGothic';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
+}
+
+@font-face {
     font-family: '돋움';
     font-style: normal;
     font-weight: 400;
-    src: url(../font/NanumGothic-Regular.woff2)
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
 }
 
 @font-face {
     font-family: '돋움';
     font-style: normal;
     font-weight: 700;
-    src: url(../font/NanumGothic-Bold.woff2)
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: '돋움';
     font-style: normal;
     font-weight: 800;
-    src: url(../font/NanumGothic-ExtraBold.woff2)
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: dotum;
     font-style: normal;
     font-weight: 400;
-    src: url(../font/NanumGothic-Regular.woff2)
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
 }
 
 @font-face {
     font-family: dotum;
     font-style: normal;
     font-weight: 700;
-    src: url(../font/NanumGothic-Bold.woff2)
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: dotum;
     font-style: normal;
     font-weight: 800;
-    src: url(../font/NanumGothic-ExtraBold.woff2)
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: '굴림';
     font-style: normal;
     font-weight: 400;
-    src: url(../font/NanumGothic-Regular.woff2)
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
 }
 
 @font-face {
     font-family: '굴림';
     font-style: normal;
     font-weight: 700;
-    src: url(../font/NanumGothic-Bold.woff2)
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: '굴림';
     font-style: normal;
     font-weight: 800;
-    src: url(../font/NanumGothic-ExtraBold.woff2)
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: Gulim;
     font-style: normal;
     font-weight: 400;
-    src: url(../font/NanumGothic-Regular.woff2)
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
 }
 
 @font-face {
     font-family: Gulim;
     font-style: normal;
     font-weight: 700;
-    src: url(../font/NanumGothic-Bold.woff2)
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: Gulim;
     font-style: normal;
     font-weight: 800;
-    src: url(../font/NanumGothic-ExtraBold.woff2)
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: 'Verdana, 굴림';
     font-style: normal;
     font-weight: 400;
-    src: url(../font/NanumGothic-Regular.woff2)
+    src: url(../font/NanumGothic-Regular.woff2) format('woff2');
 }
 
 @font-face {
     font-family: 'Verdana, 굴림';
     font-style: normal;
     font-weight: 700;
-    src: url(../font/NanumGothic-Bold.woff2)
+    src: url(../font/NanumGothic-Bold.woff2) format('woff2');
 }
 
 @font-face {
     font-family: 'Verdana, 굴림';
     font-style: normal;
     font-weight: 800;
-    src: url(../font/NanumGothic-ExtraBold.woff2)
+    src: url(../font/NanumGothic-ExtraBold.woff2) format('woff2');
 }
 
-/* 	Nanum Gothic (Korean) http://www.google.com/fonts/earlyaccess
-	모든 굴림,돋움체,Verdana를 나눔고딕으로 표시합니다.*/
+/* 2026 DCInside 기본 폰트(맑은 고딕)보다 우선 적용하되 아이콘·코드·에디터 인라인 글꼴은 보존 */
+body,
+.dcwrap,
+.dchead,
+.area_links,
+.visit_bookmark,
+.newvisit_history,
+.page_head,
+.page_head h2,
+.gall_list,
+.gall_list th,
+.gall_list td,
+.gall_list .gall_tit a,
+.gallview_head,
+.gallview_head .title_subject,
+.gallview_head .gall_writer,
+.writing_view_box,
+.writing_view_box .write_div,
+.comment_wrap,
+.comment_box,
+.cmt_info,
+.reply_info,
+.cmt_info .usertxt,
+.reply_info .usertxt,
+.cmt_nickbox,
+.cmt_write_box textarea,
+.dcwrap button:not(.note-btn),
+.dcwrap input:not(.note-input),
+.dcwrap select {
+    font-family: 'CleanDCNanumGothic', 'Nanum Gothic', 'Malgun Gothic', '맑은 고딕', sans-serif !important;
+}
+
+pre,
+code,
+kbd,
+samp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
 .retime {
     white-space: nowrap !important;
 }
