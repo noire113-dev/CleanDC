@@ -141,8 +141,29 @@ body {
   .note-editor.note-frame {
     width: 100% !important;
     box-sizing: border-box !important;
+
+    .note-editable {
+      box-sizing: border-box !important;
+      width: 100% !important;
+
+      img,
+      video,
+      iframe {
+        max-width: 100% !important;
+      }
+
+      img {
+        height: auto !important;
+      }
+    }
   }
   .note-toolbar {
+    .note-btn-group.note-break {
+      width: auto !important;
+      margin-left: -6px !important;
+      margin-right: -6px !important;
+    }
+
     .note-btn-group.note-mybutton {
       position: static !important;
 
