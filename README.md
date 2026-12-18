@@ -1,10 +1,37 @@
-# CleanDC 
-[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/figgbchemjpjjobkimbpkgoooifccpmg.svg?style=popout-square&label=webstore&logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgdmlld0JveD0iMTAgMTAgMTcyIDE3MiI+DQo8ZGVmcz48cGF0aCBpZD0iYSIgZD0iTTggMjB2MTQwYzAgNi42IDUuNCAxMiAxMiAxMmgxNTJjNi42IDAgMTItNS40IDEyLTEyVjIwSDh6bTEwOCAzMkg3NmMtNC40MiAwLTgtMy41OC04LThzMy41OC04IDgtOGg0MGM0LjQyIDAgOCAzLjU4IDggOHMtMy41OCA4LTggOHoiPjwvcGF0aD48L2RlZnM+DQo8Y2xpcFBhdGggaWQ9ImIiPjx1c2UgeGxpbms6aHJlZj0iI2EiIG92ZXJmbG93PSJ2aXNpYmxlIj48L3VzZT48L2NsaXBQYXRoPg0KPHBhdGggY2xpcC1wYXRoPSJ1cmwoI2IpIiBmaWxsPSIjZWVlIiBkPSJNOCAyMGgxNzZ2MTUySDh6Ij48L3BhdGg+DQo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTE2IDM2SDc2Yy00LjQyIDAtOCAzLjU4LTggOHMzLjU4IDggOCA4aDQwYzQuNDIgMCA4LTMuNTggOC04cy0zLjU4LTgtOC04eiIgY2xpcC1wYXRoPSJ1cmwoI2IpIj48L3BhdGg+DQo8ZyBjbGlwLXBhdGg9InVybCgjYikiPjxkZWZzPjxjaXJjbGUgaWQ9ImMiIGN4PSI5NiIgY3k9IjE2MCIgcj0iNzYiPjwvY2lyY2xlPjwvZGVmcz48Y2xpcFBhdGggaWQ9ImQiPjx1c2UgeGxpbms6aHJlZj0iI2MiIG92ZXJmbG93PSJ2aXNpYmxlIj48L3VzZT48L2NsaXBQYXRoPjxwYXRoIGQ9Ik0zMi4wNyA4NHY5My4yN2gzNC4wMUw5NiAxMjUuNDVoNzZWODR6bTAgMHY5My4yN2gzNC4wMUw5NiAxMjUuNDVoNzZWODR6IiBjbGlwLXBhdGg9InVybCgjZCkiIGZpbGw9IiNEQjQ0MzciPjwvcGF0aD4NCjxwYXRoIGQ9Ik0yMCAyMzZoNzIuMzRsMzMuNTgtMzMuNTh2LTI1LjE0bC01OS44NC0uMDFMMjAgOTguMjR6bTAgMGg3Mi4zNGwzMy41OC0zMy41OHYtMjUuMTRsLTU5Ljg0LS4wMUwyMCA5OC4yNHoiIGNsaXAtcGF0aD0idXJsKCNkKSIgZmlsbD0iIzBGOUQ1OCI+PC9wYXRoPg0KPHBhdGggZD0iTTk2IDEyNS40NWwyOS45MiA1MS44Mkw5Mi4zNSAyMzZIMTcyVjEyNS40NXptMCAwbDI5LjkyIDUxLjgyTDkyLjM1IDIzNkgxNzJWMTI1LjQ1eiIgY2xpcC1wYXRoPSJ1cmwoI2QpIiBmaWxsPSIjRkZDRDQwIj48L3BhdGg+DQo8ZyBjbGlwLXBhdGg9InVybCgjZCkiPjxjaXJjbGUgZmlsbD0iI0YxRjFGMSIgY3g9Ijk2IiBjeT0iMTYwIiByPSIzNC41NSI+PC9jaXJjbGU+PGNpcmNsZSBmaWxsPSIjNDI4NUY0IiBjeD0iOTYiIGN5PSIxNjAiIHI9IjI3LjY0Ij48L2NpcmNsZT48L2c+PC9nPjxwYXRoIGNsaXAtcGF0aD0idXJsKCNiKSIgZmlsbD0iIzIxMjEyMSIgZmlsbC1vcGFjaXR5PSIuMDUiIGQ9Ik04IDIwaDE3NnY3Nkg4eiI+PC9wYXRoPg0KPHBhdGggZmlsbD0iIzIxMjEyMSIgZmlsbC1vcGFjaXR5PSIuMDIiIGQ9Ik04IDk1aDE3NnYxSDh6Ij48L3BhdGg+DQo8cGF0aCBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii4wNSIgZD0iTTggOTZoMTc2djFIOHoiPjwvcGF0aD4NCjxwYXRoIGZpbGw9IiMyMTIxMjEiIGZpbGwtb3BhY2l0eT0iLjAyIiBkPSJNMTE2IDUySDc2Yy00LjI1IDAtNy43Mi0zLjMyLTcuOTctNy41LS4wMi4xNy0uMDMuMzMtLjAzLjUgMCA0LjQyIDMuNTggOCA4IDhoNDBjNC40MiAwIDgtMy41OCA4LTggMC0uMTctLjAxLS4zMy0uMDMtLjUtLjI1IDQuMTgtMy43MiA3LjUtNy45NyA3LjV6TTggMjB2MWgxNzZ2LTFIOHoiPjwvcGF0aD4NCjxwYXRoIGZpbGw9IiMyMzFGMjAiIGZpbGwtb3BhY2l0eT0iLjEiIGQ9Ik03NiAzNmg0MGM0LjI1IDAgNy43MiAzLjMyIDcuOTcgNy41LjAxLS4xNy4wMy0uMzMuMDMtLjUgMC00LjQyLTMuNTgtOC04LThINzZjLTQuNDIgMC04IDMuNTgtOCA4IDAgLjE3LjAxLjMzLjAzLjUuMjUtNC4xOCAzLjcyLTcuNSA3Ljk3LTcuNXptOTYgMTM1SDIwYy02LjYgMC0xMi01LjQtMTItMTJ2MWMwIDYuNiA1LjQgMTIgMTIgMTJoMTUyYzYuNiAwIDEyLTUuNCAxMi0xMnYtMWMwIDYuNi01LjQgMTItMTIgMTJ6Ij48L3BhdGg+DQo8cmFkaWFsR3JhZGllbnQgaWQ9ImUiIGN4PSI3LjUwMiIgY3k9IjE5LjM0NCIgcj0iMjI3LjU5NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI2UpIiBkPSJNOCAyMHYxNDBjMCA2LjYgNS40IDEyIDEyIDEyaDE1MmM2LjYgMCAxMi01LjQgMTItMTJWMjBIOHptMTA4IDMySDc2Yy00LjQyIDAtOC0zLjU4LTgtOHMzLjU4LTggOC04aDQwYzQuNDIgMCA4IDMuNTggOCA4cy0zLjU4IDgtOCA4eiI+PC9wYXRoPg0KPHBhdGggZmlsbD0ibm9uZSIgZD0iTTAgMGgxOTJ2MTkySDB6Ij48L3BhdGg+DQo8L3N2Zz4=)](https://chrome.google.com/webstore/detail/figgbchemjpjjobkimbpkgoooifccpmg)  
-[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/figgbchemjpjjobkimbpkgoooifccpmg.svg?style=flat-square)](https://chrome.google.com/webstore/detail/figgbchemjpjjobkimbpkgoooifccpmg) [![Chrome Web Store Rating](https://img.shields.io/chrome-web-store/stars/figgbchemjpjjobkimbpkgoooifccpmg.svg?style=flat-square)](https://chrome.google.com/webstore/detail/figgbchemjpjjobkimbpkgoooifccpmg) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg?style=flat-square)](https://standardjs.com)
+# CleanDC (MV3 Fork)
 
-DCInside Chrome extension
+> **Fork Notice**: [CleanDC/CleanDC](https://github.com/CleanDC/CleanDC) (Author: Sunny Holic, License: GPL-3.0)를 최신 Chromium / Naver Whale **Manifest V3** 및 **2026년 DCInside 레이아웃**에 맞게 포팅·수정한 포크입니다.
 
-쾌적한 갤질을 위해
+DCInside Chromium/Whale extension — 쾌적한 갤질을 위해
+
+## 포크 주요 변경 사항 (v4.1.8+)
+- **Manifest V3 완전 전환**: Service Worker(`background.js`), `chrome.action`, `chrome.contextMenus.onClicked`, `chrome.storage.local`(고정 짤방), `chrome.runtime.getURL`, `host_permissions`, `web_accessible_resources`(`files/*`) 적용
+- **NSFW(후방주의 AI) 비활성화**: MV3 Service Worker 제약(`Image`/`unsafe-eval`)으로 인해 `@tensorflow/tfjs`·`nsfwjs` 제거 및 UI 미지원 표시
+- **최신 Chromium 스트리밍 파싱 수정**: 목록 `MutationObserver` 조기 `disconnect()`로 인해 일부 게시글 차단 및 우클릭 메뉴가 누락되던 버그 수정
+- **2026년 DCInside UI 대응 (슬림형 840px)**:
+  - 상단 헤더(`h1.dclogo` 숨김 + 30px 슬림 `.area_links` 바 유지)
+  - 최근 방문 바(`.visit_bookmark` / `.newvisit_box` 840px 정렬)
+  - 댓글·대댓글(`.addbox` 구조 Flex 1줄 정렬) 및 댓글 입력창 폭 보정
+  - 본문/이미지 `900px` 초과 방지 및 좌측 플로팅 광고 레일(`.stickyunit_rail`) 숨김
+  - 글쓰기 에디터(Summernote) `HTML` 체크박스 위치 보정
+- **GitHub Actions 자동 빌드**: 푸시 시 `build.zip` 아티팩트 자동 생성, `v*` 태그 푸시 시 GitHub Release 자동 발행
+
+## 설치 방법
+### 방법 1: GitHub Actions / Releases에서 `build.zip` 받기 (권장)
+1. 이 저장소의 **Actions** 탭(최신 성공 워크플로의 `CleanDC-mv3-build` 아티팩트) 또는 **Releases**에서 `build.zip` 다운로드 후 원하는 로컬 폴더에 압축 해제
+2. 브라우저에서 `whale://extensions` (또는 `chrome://extensions`) 열기
+3. **개발자 모드** 활성화 → **압축해제 된 확장앱 설치 (압축 해제된 확장 프로그램 로드)** 클릭 → 압축 푼 폴더(`manifest.json`이 있는 폴더) 선택
+
+### 방법 2: 로컬에서 직접 빌드
+```powershell
+npm install --legacy-peer-deps
+# PowerShell
+$env:NODE_OPTIONS = '--openssl-legacy-provider'
+npm run prod
+# (bash / macOS / Linux)
+# NODE_OPTIONS=--openssl-legacy-provider npm run prod
+```
+빌드 완료 후 생성된 `build/` 폴더를 브라우저의 **압축 해제된 확장 프로그램 로드**로 등록합니다.
 
 ## Directory Structure
 ```

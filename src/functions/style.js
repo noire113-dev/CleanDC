@@ -1,4 +1,4 @@
-__webpack_public_path__ = window.chrome.extension.getURL('') // eslint-disable-line camelcase
+__webpack_public_path__ = chrome.runtime.getURL('') // eslint-disable-line camelcase
 const style = css => $(`<style type="text/css">${css}</style>`)
 const font = style(require('../css/font.css'))
 const cleandc = style(require('../css/cleandc.css'))

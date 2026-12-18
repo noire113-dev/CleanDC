@@ -1,13 +1,10 @@
 {
-  "version": "4.1.7",
+  "version": "4.1.8",
   "author": "Sunny Holic",
   "background": {
-    "scripts": [
-      "background.js"
-    ]
+    "service_worker": "background.js"
   },
-  "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'",
-  "page_action": {
+  "action": {
     "default_icon": {
       "19": "icons/icon19.png",
       "38": "icons/icon38.png"
@@ -28,30 +25,38 @@
       "run_at": "document_start"
     }
   ],
-  "description": "쾌적한 갤질을 위해",
+  "description": "쾌적한 갤질을 위해 (MV3)",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "클린디씨",
   "options_page": "options.html",
   "permissions": [
     "contextMenus",
     "storage",
-    "webRequest",
-    "webRequestBlocking",
-    "*://*.dcinside.com/*",
-    "*://*.dcinside.co.kr/*",
     "tabs"
   ],
+  "host_permissions": [
+    "*://*.dcinside.com/*",
+    "*://*.dcinside.co.kr/*"
+  ],
   "web_accessible_resources": [
-    "helper.js",
-    "assets/**",
-    "*.png",
-    "*.woff2"
+    {
+      "resources": [
+        "helper.js",
+        "files/*",
+        "*.png",
+        "*.woff2"
+      ],
+      "matches": [
+        "*://*.dcinside.com/*",
+        "*://*.dcinside.co.kr/*"
+      ]
+    }
   ],
   "short_name": "CleanDC"
 }

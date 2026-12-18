@@ -1,5 +1,6 @@
 import { Storage, Message } from '../utils'
 import _ from 'lodash'
+
 const defaultOptions = {
   blacklist: {
     word: [], user: ['댓글돌이'], regex: [], jjal: []
@@ -13,7 +14,7 @@ const defaultOptions = {
     regex: false,
   },
   nsfw: {
-    enable: true,
+    enable: false,
     drawing: 50,
     hentai: 50,
     porn: 50,
@@ -22,11 +23,32 @@ const defaultOptions = {
   clickAnimation: false,
   blockUdong: false
 }
+
+function makeDefaultOptions () {
+  return _.cloneDeep(defaultOptions)
+}
+
 async function initOptions () {
   let options = await Storage.get('options')
-  if (options) return Storage.set('options', _.merge(defaultOptions, options))
+  if (options) {
+    const merged = _.merge(makeDefaultOptions(), options)
+    merged.nsfw.enable = false
+    await Storage.set('options', merged)
+    return merged
+  }
   const setting = await Storage.get('setting') // 이전 옵션 찾음
-  try { options = JSON.parse(setting) } catch (e) { return Storage.set('options', defaultOptions) }
+  try {
+    options = JSON.parse(setting)
+  } catch (e) {
+    const fresh = makeDefaultOptions()
+    await Storage.set('options', fresh)
+    return fresh
+  }
+  if (!options) {
+    const fresh = makeDefaultOptions()
+    await Storage.set('options', fresh)
+    return fresh
+  }
   // 구버전 옵션 변경
   options.style = ['slim', 'normal', 'responsive'][(options.style || 3) - 1]
   const {
@@ -37,71 +59,87 @@ async function initOptions () {
   } = options
   Object.assign(options, { check: { user, word, jjal, regex } })
   options.font = options.nanumgothic
-  options.blacklist.user = options.blacklist.nick.map(x => x.replace(/\.\*\.\*$/, ''))
+  if (options.blacklist && Array.isArray(options.blacklist.nick)) {
+    options.blacklist.user = options.blacklist.nick.map(x => x.replace(/\.\*\.\*$/, ''))
+  }
   _.forEach(['chk_blacklist', 'chk_blackword', 'chk_blackjjal', 'chk_regex', 'nanumgothic', 'blacklist.nick'], x => _.unset(options, x))
-  return Storage.set('options', _.merge(defaultOptions, options)) // 있으면 이전 옵션을 저장
+  const merged = _.merge(makeDefaultOptions(), options)
+  merged.nsfw.enable = false
+  await Storage.set('options', merged) // 있으면 이전 옵션을 저장
+  return merged
 }
-initOptions()
 
-async function nsfw () {
-  const model = await require('nsfwjs').load(chrome.extension.getURL('assets/nsfw/'))
-  Message.listen('nsfw', async (pl, sdr, res) => {
-    const image = new Image()
-    image.src = pl
-    try {
-      await new Promise((onload, onerror) => Object.assign(image, { onload, onerror })) // eslint-disable-line promise/param-names
-      res(await model.classify(image))
-    } catch (e) {
-      res(null)
-    }
+async function getOrInitOptions () {
+  const options = await Storage.get('options')
+  if (options) return options
+  return initOptions()
+}
+
+const MENU_ADD_USER = 'cleandc-add-user'
+const MENU_REMOVE_USER = 'cleandc-remove-user'
+
+function setupContextMenus () {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_ADD_USER,
+      title: '차단 유저 추가',
+      contexts: ['link'],
+      documentUrlPatterns: ['*://gall.dcinside.com/*', '*://job.dcinside.com/*']
+    })
+    chrome.contextMenus.create({
+      id: MENU_REMOVE_USER,
+      title: '차단 유저 삭제',
+      contexts: ['link'],
+      documentUrlPatterns: ['*://gall.dcinside.com/*', '*://job.dcinside.com/*']
+    })
   })
 }
-nsfw()
 
-function createContextMenu (title, onclick) {
-  chrome.contextMenus.create({
-    title,
-    contexts: ['link'],
-    documentUrlPatterns: ['*://gall.dcinside.com/*', '*://job.dcinside.com/*'],
-    onclick
-  })
-}
-createContextMenu(
-  '차단 유저 추가',
-  async function (info, tab) {
+chrome.runtime.onInstalled.addListener(() => {
+  initOptions()
+  setupContextMenus()
+})
+
+chrome.runtime.onStartup.addListener(() => {
+  initOptions()
+  setupContextMenus()
+})
+
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+  if (!tab || tab.id === undefined) return
+  if (info.menuItemId === MENU_ADD_USER) {
     const id = await Message.sendTab('requestTargetId', tab.id)
     if (!id) return
-    const options = await Storage.get('options')
+    const options = await getOrInitOptions()
     const { blacklist } = options
-    if (blacklist.user.includes(id)) return alert('이미 추가 되어 있는 유저 입니다.')
+    if (blacklist.user.includes(id)) {
+      return Message.sendTab('notify', tab.id, '이미 추가 되어 있는 유저 입니다.')
+    }
     blacklist.user.push(id)
     await Storage.set('options', options)
     Message.sendAllTabs('optionsUpdated', options)
-    alert(`${id}가 차단 유저 리스트에 추가 되었습니다.`)
-  })
-createContextMenu(
-  '차단 유저 삭제',
-  async function (info, tab) {
+    Message.sendTab('notify', tab.id, `${id}가 차단 유저 리스트에 추가 되었습니다.`)
+  } else if (info.menuItemId === MENU_REMOVE_USER) {
     const id = await Message.sendTab('requestTargetId', tab.id)
     if (!id) return
-    const options = await Storage.get('options')
+    const options = await getOrInitOptions()
     const removed = _.remove(options.blacklist.user, v => v === id)
-    if (!removed.length) return alert('추가 되어있지 않은 유저입니다.')
+    if (!removed.length) {
+      return Message.sendTab('notify', tab.id, '추가 되어있지 않은 유저입니다.')
+    }
     await Storage.set('options', options)
     Message.sendAllTabs('optionsUpdated', options)
-    alert(`${id}가 차단 유저 리스트에서 제거 되었습니다.`)
-  })
-
-Message.listen('requestGjjal', (pl, sdr, res) => res(JSON.parse(localStorage.gjjal || '{}')))
-Message.listen('requestOptions', (pl, sdr, res) => Storage.get('options').then(res))
-Message.listen('optionsUpdated', options => Message.sendAllTabs('optionsUpdated', options), false)
-// 팝업을 표시할 조건
-chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  /https?:\/\/(gall|job).dcinside.com\/.+\/.+/.test(tab.url) && chrome.pageAction.show(tabId)
+    Message.sendTab('notify', tab.id, `${id}가 차단 유저 리스트에서 제거 되었습니다.`)
+  }
 })
-const handler = function (details) {
-  if (!/^chrome-extension/.test(details.initiator)) return
-  details.requestHeaders.push({ name: 'Referer', value: 'https://gall.dcinside.com/board/view' }) // 이미지 백그라운드 요청시 레퍼러 문제
-  return { requestHeaders: details.requestHeaders }
-}
-chrome.webRequest.onBeforeSendHeaders.addListener(handler, { urls: ['*://*.dcinside.co.kr/*'] }, ['blocking', 'requestHeaders', 'extraHeaders'])
+
+Message.listen('nsfw', (pl, sdr, res) => res(null))
+Message.listen('requestGjjal', (pl, sdr, res) => {
+  Storage.getLocal('gjjal').then(val => res(val || {}))
+})
+Message.listen('requestOptions', (pl, sdr, res) => {
+  getOrInitOptions().then(res)
+})
+Message.listen('optionsUpdated', options => {
+  Message.sendAllTabs('optionsUpdated', options)
+}, false)

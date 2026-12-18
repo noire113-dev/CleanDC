@@ -12,7 +12,7 @@ function injectHelper () {
     if (!$(sel.editor).length) return // 에디터일때 helper/gjjal과 통신
     window.postMessage({ gjjal: await Message.send('requestGjjal') })
   }
-  script.src = chrome.extension.getURL('helper.js')
+  script.src = chrome.runtime.getURL('helper.js')
 }
 
 const lifecycle = {
@@ -28,9 +28,12 @@ const lifecycle = {
   },
   async list (body) {
     const list = await Observer.wait(body, sel.list)
-    _.invokeMap(functions, 'listCreated', list, options) // v73.0.3683.86 또 여기서 들어오고 아래 와치 안탐
-    Observer.watch(list, function (mutations) {
-      this.disconnect() // 크롬 v73.0 첫 mutation때 글 목록들이 모두 들어와짐. 6배 스로틀링 걸어도 동일
+    _.invokeMap(functions, 'listCreated', list, options)
+    const observer = Observer.watch(list, function () {
+      _.invokeMap(functions, 'list', list, options)
+    })
+    $(document).ready(() => {
+      observer.disconnect()
       _.invokeMap(functions, 'list', list, options)
     })
   },
@@ -57,6 +60,9 @@ const lifecycle = {
   update () {
     Message.listen('optionsUpdated', options => {
       _.invokeMap(functions, 'update', options)
+    }, false)
+    Message.listen('notify', msg => {
+      if (msg) alert(msg)
     }, false)
   }
 }

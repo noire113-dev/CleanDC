@@ -28,7 +28,7 @@ export default {
     github () { return packageJson.homepage },
   },
   async created () {
-    this.options = await Storage.get('options')
+    this.options = (await Storage.get('options')) || (await Message.send('requestOptions'))
     Message.listen('optionsUpdated', (options, sender) => {
       if (sender.url) this.options = options // 다른 페이지에서 변경되었을 경우
     }, false)

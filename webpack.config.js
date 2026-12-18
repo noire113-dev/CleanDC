@@ -1,11 +1,15 @@
+const fs = require('fs')
 const path = require('path')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
-const CleanWebpackPlugin = require('clean-webpack-plugin')
 const VueLoaderPlugin = require('vue-loader/lib/plugin')
 const _ = require('lodash')
 
 module.exports = function (env, { mode = 'development' }) {
   const { production } = { [mode]: true }
+  const buildDir = path.resolve(__dirname, 'build')
+  if (production && fs.existsSync(buildDir)) {
+    fs.rmSync(buildDir, { recursive: true, force: true })
+  }
   const base = opt => _.mergeWith({
     mode,
     devtool: production ? false : 'inline-source-map',
@@ -18,26 +22,35 @@ module.exports = function (env, { mode = 'development' }) {
         { test: /\.(png|woff2|svg|jpg|gif)$/, loader: 'file-loader?outputPath=files/' }
       ],
     },
-    node: { fs: 'empty' },
-    plugins: [production && new CleanWebpackPlugin(), new VueLoaderPlugin()].filter(x => x),
+    node: { fs: 'empty', global: false },
+    plugins: [new VueLoaderPlugin()],
     performance: { maxAssetSize: 1000 * 1024, maxEntrypointSize: 500 * 1024 },
     output: {
       filename: '[name].js',
-      path: path.resolve(__dirname, 'build')
+      path: buildDir
     }
-  }, opt, (o, n) => _.isArray(o) ? o.concat(n).filter(x => x) : n)
+  }, opt, (o, n) => {
+    if (_.isArray(o)) return o.concat(n).filter(x => x)
+    return undefined
+  })
   return [
     base({
       entry: {
-        background: './src/background.js',
+        background: './src/background.js'
+      },
+      output: {
+        globalObject: 'self'
+      }
+    }),
+    base({
+      entry: {
         cleandc: './src/cleandc.js'
       },
       plugins: [
         new CopyWebpackPlugin([
           './node_modules/jquery/dist/jquery.min.js',
           './manifest.json',
-          { from: './assets/', to: path.resolve(__dirname, 'build', 'assets'), toType: 'dir' },
-          { from: './icons/', to: path.resolve(__dirname, 'build', 'icons'), toType: 'dir' }
+          { from: './icons/', to: path.resolve(buildDir, 'icons'), toType: 'dir' }
         ]),
       ],
     }),

@@ -7,7 +7,7 @@
 iframe[src*="about.co.kr"],.banner_dc,
 #isx,#div_neo,.banner_box,#dc_advertisement,
 #uniqubeAd_area,.con_banner,#NeoInteractiveScreenViewLayer,.daum_ddn_area,.kakao_ad_area,
-.stickyunit,.adsbygoogle,.google_banner,._BTN_AD_,.power_click, .right_content>.rightbanner{display: none !important;}
+.stickyunit,.stickyunit_rail,.adsbygoogle,.google_banner,._BTN_AD_,.power_click, .right_content>.rightbanner{display: none !important;}
 .clear+div[style*=height]{height:1px !important;}
 [id*="banner"],[id*="daumdn_DAN"],[class*="banner"] {visibility: hidden !important;}
 [id*="realclick"]{

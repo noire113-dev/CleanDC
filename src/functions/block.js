@@ -95,11 +95,17 @@ export default {
     }
   },
   listCreated (list, options) {
-    $(sel.writer).find(sel.contextMenuTarget).wrap(tag.contextMenu) // context 메뉴 지원 래퍼 추가
+    list.find(sel.writer).find(sel.contextMenuTarget).each((i, el) => {
+      const $el = $(el)
+      if (!$el.parent().is('a.contextmenu')) $el.wrap(tag.contextMenu)
+    })
     Block.create(options).then(block => block.list(list, options))
   },
   list (list, options) {
-    $(sel.writer).find(sel.contextMenuTarget).wrap(tag.contextMenu) // context 메뉴 지원 래퍼 추가
+    list.find(sel.writer).find(sel.contextMenuTarget).each((i, el) => {
+      const $el = $(el)
+      if (!$el.parent().is('a.contextmenu')) $el.wrap(tag.contextMenu)
+    })
     Block.create(options).then(block => block.list(list, options))
   },
   article (article, options) {
@@ -110,7 +116,12 @@ export default {
   },
   comments (comments, options) {
     Block.create(options).then(block => block.comments(comments, options))
-    comments.find(sel.writer).find(sel.contextMenuTarget).wrapInner(tag.contextMenu) // context 메뉴 지원 래퍼 추가
+    comments.find(sel.writer).find(sel.contextMenuTarget).each((i, el) => {
+      const $el = $(el)
+      if (!$el.children('a.contextmenu').length && !$el.parent().is('a.contextmenu')) {
+        $el.wrapInner(tag.contextMenu)
+      }
+    })
   },
   ready () {
   // 우클릭 한 유저 정보 기억

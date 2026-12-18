@@ -1,39 +1,256 @@
 body {
-  #search_wrap,.dc_logo{display: none;}
-  .dchead{height:6px;}
-  .gnb_bar{display:none;}
-  .right_content{display:none;}
-  .list_wrap, .view_wrap{min-width:840px;}
-  .listwrap{
-    .issuebox .concept_wrap{display:none;}
-    .issue_contentbox { display: none; }
+  /* 상단 헤더: 로고·검색창·헤드라인 광고·GNB 제거, 30px 슬림 상단 메뉴 바 유지 */
+  #search_wrap,
+  .dc_logo,
+  .dclogo,
+  #hdline_ban {
+    display: none !important;
   }
-  .wrap_inner{width:840px;}
-  .width1160{
-    .dchead,.gnb,#container,.info_policy,.copyright {
-      width: 840px;
+  .dcheader {
+    height: auto !important;
+    min-height: 30px !important;
+    overflow: visible !important;
+  }
+  .dchead {
+    height: 30px !important;
+    width: 840px !important;
+    margin: 0 auto !important;
+    position: relative !important;
+    overflow: visible !important;
+
+    .area_links {
+      top: 6px !important;
+      right: 0 !important;
+      left: auto !important;
+      width: auto !important;
     }
-    .newvisit_history{
-      width: 840px;
+  }
+  .gnb_bar {
+    display: none !important;
+  }
+
+  /* 우측 사이드바 및 불필요 영역 숨김 */
+  .right_content {
+    display: none !important;
+  }
+  .dc_all {
+    display: none !important;
+  }
+  .listwrap {
+    .issuebox .concept_wrap,
+    .issue_contentbox {
+      display: none !important;
     }
-    .under_catelist.newvisit_layer {
-      width: 814px;
+  }
+
+  /* 전체 본문 840px 중앙 정렬 */
+  .list_wrap,
+  .view_wrap {
+    min-width: 840px !important;
+  }
+  .wrap_inner {
+    width: 840px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .width1160 {
+    .dchead,
+    .gnb,
+    #container,
+    .info_policy,
+    .copyright {
+      width: 840px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
     }
+  }
+  .left_content {
+    width: 840px !important;
+    float: none !important;
+  }
+
+  /* 최근 방문 / 즐겨찾기 바 840px 정렬 (2026 DOM 대응) */
+  #visit_history,
+  .visit_bookmark,
+  .visit_history,
+  .width1160 .visit_bookmark,
+  .width1160 .newvisit_history {
+    width: 840px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .newvisit_history {
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    .newvisit_box {
+      width: 660px !important;
+      max-width: calc(100% - 102px) !important;
+      overflow: hidden !important;
+    }
+
+    .newvisit_list {
+      width: max-content !important;
+      max-width: none !important;
+    }
+  }
+  .visit_bookmark .pop_wrap,
+  .width1160 .under_catelist.newvisit_layer {
+    width: 840px !important;
+    max-width: 840px !important;
+    box-sizing: border-box !important;
   }
   .visit_list {
     width: 680px;
-    li a {width: 107px;}
+    li a { width: 107px; }
   }
-  .dc_all{display:none;}
-  #write_wrap { padding: 0; border: none; }
-  .visit_history{width: 814px;}
 
-  .cmt_nickbox {margin-right: 3px;width: 110px;}
-  .usertxt, .comment_wrap .comment_dccon {width: 610px;}
-  .reply {
-    .cmt_nickbox {margin-right: 3px;width: 110px;}
-    .usertxt, .comment_wrap .comment_dccon {width: 540px;}
+  /* 게시글 본문 및 이미지 840px 초과 방지 */
+  .view_content_wrap {
+    width: 100% !important;
+    box-sizing: border-box;
   }
-  .cmt_txt_cont textarea{width: 634px;}
-  .cmt_write_box.small .cmt_txt_cont textarea{width: 602px;}
+  .writing_view_box,
+  .writing_view_box .write_div {
+    width: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto;
+  }
+  .writing_view_box img,
+  .writing_view_box video,
+  .writing_view_box iframe {
+    max-width: 100% !important;
+  }
+  .writing_view_box img {
+    height: auto !important;
+  }
+
+  /* 글쓰기 영역 (2026 Summernote 에디터 HTML 버튼 및 오버플로 보정) */
+  #write_wrap {
+    padding: 0;
+    border: none;
+    width: 840px !important;
+    box-sizing: border-box;
+  }
+  .issuebox.gallery_box {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  .note-editor.note-frame {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .note-toolbar {
+    .note-btn-group.note-mybutton {
+      position: static !important;
+
+      > button.note-btn {
+        left: auto !important;
+        right: 12px !important;
+        top: 8px !important;
+      }
+    }
+  }
+
+  /* 댓글 / 대댓글 레이아웃 (2026 .addbox 구조 Flex 정렬) */
+  .comment_wrap,
+  .comment_box {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .comment_box .cmt_info,
+  .comment_box .reply_info {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px;
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    &::after {
+      display: none !important;
+    }
+
+    > .addbox {
+      display: flex !important;
+      align-items: flex-start !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+      height: auto !important;
+    }
+
+    .cmt_nickbox {
+      float: none !important;
+      flex: 0 0 126px !important;
+      width: 126px !important;
+      margin-right: 10px !important;
+      margin-top: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    .cmt_txtbox {
+      float: none !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+
+      &::after {
+        display: none !important;
+      }
+    }
+
+    .usertxt,
+    .comment_dccon {
+      float: none !important;
+      width: auto !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    > .del_reply {
+      float: none !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+
+    > .fr {
+      float: none !important;
+      flex: 0 0 auto !important;
+      display: flex !important;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+
+      &::after {
+        display: none !important;
+      }
+    }
+  }
+
+  .comment_box .reply_box,
+  .comment_box .reply_list {
+    width: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 댓글 / 대댓글 입력창 840px 맞춤 */
+  .cmt_write_box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    .cmt_txt_cont {
+      width: calc(100% - 154px) !important;
+      box-sizing: border-box !important;
+
+      textarea {
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+  }
 }

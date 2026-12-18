@@ -1,12 +1,12 @@
 function getAllTabs () {
-  return new Promise(resolve => chrome.tabs.query({}, tabs => resolve(tabs)))
+  return new Promise(resolve => chrome.tabs.query({}, tabs => resolve(tabs || [])))
 }
 const listeners = {}
 chrome.runtime.onMessage.addListener(
-  ({ name, payload }, sender, sendResponse) => {
-    if (!listeners[name]) return
-    listeners[name].callback(payload, sender, sendResponse)
-    return listeners[name].willResponse
+  (message, sender, sendResponse) => {
+    if (!message || !listeners[message.name]) return
+    listeners[message.name].callback(message.payload, sender, sendResponse)
+    return listeners[message.name].willResponse
   }
 )
 
@@ -22,13 +22,20 @@ export function listen (name, callback = (payload, sender, sendResponse) => {}, 
 
 export function send (name, payload) {
   return new Promise((resolve) => {
-    chrome.runtime.sendMessage({ name, payload }, response => resolve(response))
+    chrome.runtime.sendMessage({ name, payload }, response => {
+      if (chrome.runtime.lastError) return resolve(undefined)
+      resolve(response)
+    })
   })
 }
 
 export function sendTab (name, tabId, payload) {
+  if (tabId === undefined || tabId === null) return Promise.resolve(undefined)
   return new Promise((resolve) => {
-    chrome.tabs.sendMessage(tabId, { name, payload }, response => resolve(response))
+    chrome.tabs.sendMessage(tabId, { name, payload }, response => {
+      if (chrome.runtime.lastError) return resolve(undefined)
+      resolve(response)
+    })
   })
 }
 export async function sendAllTabs (name, payload) {

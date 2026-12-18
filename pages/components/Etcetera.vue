@@ -3,8 +3,8 @@
     <h2>기타 설정</h2>
     <div class="nsfw">
       <div class="d-flex align-items-center">
-        <h3 class="flex-1">후방주의</h3>
-        <mu-switch v-model="options.nsfw.enable" />
+        <h3 class="flex-1">후방주의 (MV3 미지원)</h3>
+        <mu-switch :input-value="false" disabled />
       </div>
       <div class="item">
         <div class="label">그림</div>
@@ -73,13 +73,26 @@
   </div>
 </template>
 <script>
+import { Storage } from '../../utils'
 const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAEElEQVR42mL4//8/A0CAAQAI/AL+26JNFgAAAABJRU5ErkJggg=='
 export default {
   name: 'Etcetera',
   props: ['options'],
   data () {
     return {
-      gjjalData: JSON.parse(localStorage.gjjal || '{}')
+      gjjalData: {}
+    }
+  },
+  async created () {
+    const saved = await Storage.getLocal('gjjal')
+    if (saved) {
+      this.gjjalData = saved
+    } else if (localStorage.gjjal) {
+      try {
+        const legacy = JSON.parse(localStorage.gjjal)
+        this.gjjalData = legacy
+        await Storage.setLocal('gjjal', legacy)
+      } catch (e) {}
     }
   },
   computed: {
@@ -87,7 +100,7 @@ export default {
       get () { return this.gjjalData },
       set (v) {
         this.gjjalData = v
-        localStorage.gjjal = JSON.stringify(v)
+        Storage.setLocal('gjjal', v)
       }
     },
     url: {
